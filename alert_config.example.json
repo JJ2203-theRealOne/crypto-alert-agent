@@ -1,0 +1,58 @@
+{
+  "coins": {
+    "bitcoin": "BTC",
+    "ethereum": "ETH",
+    "solana": "SOL",
+    "cardano": "ADA",
+    "polkadot": "DOT",
+    "chainlink": "LINK",
+    "avalanche-2": "AVAX"
+  },
+  "alert_conditions": [
+    {
+      "name": "Major Drop Alert",
+      "type": "price_change",
+      "threshold": -5.0,
+      "timeframe_minutes": 60,
+      "coins": ["BTC", "ETH"],
+      "priority": "HIGH"
+    },
+    {
+      "name": "Surge Alert",
+      "type": "price_change", 
+      "threshold": 10.0,
+      "timeframe_minutes": 30,
+      "coins": ["ALL"],
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "Volatility Spike",
+      "type": "volatility",
+      "threshold": 20.0,
+      "timeframe_minutes": 240,
+      "coins": ["ALL"],
+      "priority": "LOW"
+    }
+  ],
+  "notifications": {
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "sender_email": "your-email@gmail.com",
+      "sender_password": "your-app-password",
+      "recipients": ["trader@example.com"]
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+      "method": "POST"
+    },
+    "console": {
+      "enabled": true
+    }
+  },
+  "check_interval": 300,
+  "max_history_length": 288,
+  "cooldown_minutes": 30
+}
